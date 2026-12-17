@@ -1,0 +1,487 @@
+@import "tailwindcss";
+
+/*
+ * House of Design: warm ink, white paper, one clay accent.
+ * Tokens from the discovery questionnaire (../hodquestionnaire), extended for the site:
+ * stone for image wells, clay-light for accents on ink.
+ */
+
+@theme {
+  --color-paper: #ffffff;
+  --color-paper-2: #f8f6f4;
+  --color-stone: #efe8e1;
+  --color-ink: #24201e;
+  --color-ink-deep: #1b1816;
+  --color-ink-2: #5b5450;
+  --color-ink-3: #6f6762;
+  --color-rule: #e4dfda;
+  --color-dot: #c9c1ba;
+  --color-clay: #8f553f;
+  --color-clay-deep: #6f3f2d;
+  --color-clay-wash: #f6eeea;
+  --color-clay-light: #d4a189;
+
+  --font-serif: var(--font-source-serif), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-lato), "Segoe UI", system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Page tone: one colour for the whole page that blends from section to section.
+   Sections declare data-tone; PageMotion sets html[data-tone]; the registered
+   properties below transition, so every element inheriting them blends too. */
+@theme inline {
+  --color-tone: var(--tone-bg);
+  --color-fg: var(--tone-fg);
+  --color-fg-2: var(--tone-fg-2);
+  --color-fg-3: var(--tone-fg-3);
+  --color-accent: var(--tone-accent);
+  --color-line: var(--tone-line);
+}
+
+@property --tone-bg { syntax: "<color>"; inherits: true; initial-value: #24201e; }
+@property --tone-fg { syntax: "<color>"; inherits: true; initial-value: #f7f2ee; }
+@property --tone-fg-2 { syntax: "<color>"; inherits: true; initial-value: #cfc6bf; }
+@property --tone-fg-3 { syntax: "<color>"; inherits: true; initial-value: #9c928b; }
+@property --tone-accent { syntax: "<color>"; inherits: true; initial-value: #d4a189; }
+@property --tone-line { syntax: "<color>"; inherits: true; initial-value: #423b37; }
+
+:root {
+  --tone-bg: #24201e;
+  --tone-fg: #f7f2ee;
+  --tone-fg-2: #cfc6bf;
+  --tone-fg-3: #9c928b;
+  --tone-accent: #d4a189;
+  --tone-line: #423b37;
+  --tone-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  transition:
+    --tone-bg 1.3s var(--tone-ease),
+    --tone-fg 1.3s var(--tone-ease),
+    --tone-fg-2 1.3s var(--tone-ease),
+    --tone-fg-3 1.3s var(--tone-ease),
+    --tone-accent 1.3s var(--tone-ease),
+    --tone-line 1.3s var(--tone-ease);
+}
+/* Contrast: every fg-3 and accent is ≥ 4.5:1 on its own bg. */
+:root[data-tone="paper"] {
+  --tone-bg: #fbf9f7;
+  --tone-fg: #24201e;
+  --tone-fg-2: #5b5450;
+  --tone-fg-3: #6f6762;
+  --tone-accent: #8f553f;
+  --tone-line: #e4dfda;
+}
+:root[data-tone="stone"] {
+  --tone-bg: #efe8e1;
+  --tone-fg: #24201e;
+  --tone-fg-2: #554e4a;
+  --tone-fg-3: #675f5a;
+  --tone-accent: #8a503b;
+  --tone-line: #d8cdc3;
+}
+:root[data-tone="clay"] {
+  --tone-bg: #8f553f;
+  --tone-fg: #fdf7f3;
+  --tone-fg-2: #f6e8e0;
+  --tone-fg-3: #f2e0d6;
+  --tone-accent: #f6dac9;
+  --tone-line: #a8735f;
+}
+:root[data-tone="deep"] {
+  --tone-bg: #1b1816;
+  --tone-fg: #f7f2ee;
+  --tone-fg-2: #c7beb7;
+  --tone-fg-3: #968c85;
+  --tone-accent: #d4a189;
+  --tone-line: #35302d;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+    --section: clamp(6rem, 13vw, 11rem);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-clay) var(--color-ink);
+    scrollbar-width: thin;
+  }
+
+  body {
+    background: var(--tone-bg);
+    color: var(--tone-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-clay);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay-light);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+/* Lenis (from lenis/dist/lenis.css) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .display-xl {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(3.25rem, 8.4vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  .display-l {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 5.6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .heading-2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.018em;
+  }
+
+  .label {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .lead {
+    font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+    line-height: 1.7;
+  }
+
+  /* Underline that draws in on hover. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 700ms var(--ease-out-expo);
+    text-decoration: none;
+    padding-bottom: 2px;
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Square buttons, questionnaire rule. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 3.25rem;
+    padding: 0 1.6rem;
+    border-radius: 2px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: background-color 500ms var(--ease-out-expo), color 500ms var(--ease-out-expo), border-color 500ms var(--ease-out-expo);
+  }
+  /* Solid = the page's own text colour; accent = the tone's accent. Both read on any tone. */
+  .btn-solid {
+    background: var(--tone-fg);
+    color: var(--tone-bg);
+  }
+  .btn-solid:hover {
+    background: var(--tone-accent);
+  }
+  .btn-accent {
+    background: var(--tone-accent);
+    color: var(--tone-bg);
+  }
+  .btn-accent:hover {
+    background: var(--tone-fg);
+  }
+  .btn-line {
+    border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+  }
+  .btn-line:hover {
+    border-color: currentColor;
+  }
+  .btn .arrow {
+    transition: transform 600ms var(--ease-out-expo);
+  }
+  .btn:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  /* The studio's signature: the arch. */
+  .arch {
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .media {
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--tone-fg) 8%, var(--tone-bg));
+  }
+}
+
+/* Hero arch window: clip-path is driven by GSAP; this is the first-paint state. */
+.hero-window {
+  clip-path: inset(var(--hw-top) var(--hw-side) 0% var(--hw-side) round var(--hw-r) var(--hw-r) 0px 0px);
+  --hw-top: 16%;
+  --hw-side: 34%;
+  --hw-r: 16vw;
+}
+@media (max-width: 767px) {
+  .hero-window {
+    --hw-top: 36%;
+    --hw-side: 12%;
+    --hw-r: 38vw;
+  }
+}
+
+/* Masked text reveals: pad the clip box so ascenders and descenders are never cut
+   (display lines sit at 0.95–1.1 line-height, tighter than the letters). The negative
+   margin keeps layout unchanged. Pieces start at yPercent HIDDEN (lib/gsap.ts). */
+.split-line-mask,
+.split-word-mask,
+.split-char-mask,
+.mask {
+  overflow: clip;
+  padding: 0.14em 0.06em 0.24em;
+  margin: -0.14em -0.06em -0.24em;
+}
+
+/* ---------- Scenes ---------- */
+
+/* Friends: the door opens between two names. */
+.fr-stage {
+  --arch-top: 17svh;
+  --arch-h: 41svh;
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+}
+.fr-arch {
+  position: absolute;
+  left: 50%;
+  top: var(--arch-top);
+  height: var(--arch-h);
+  aspect-ratio: 7 / 10;
+  translate: -50% 0;
+  z-index: 1;
+}
+.fr-name {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 2;
+  text-align: center;
+}
+.fr-name-a {
+  bottom: calc(100% - var(--arch-top) + 1.2svh);
+}
+.fr-name-b {
+  top: calc(var(--arch-top) + var(--arch-h) + 1.2svh);
+}
+.fr-title {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--arch-top) + var(--arch-h) + 13svh);
+  z-index: 2;
+  text-align: center;
+}
+@media (min-width: 900px) {
+  .fr-stage {
+    --arch-top: 11svh;
+    --arch-h: 62svh;
+  }
+  .fr-name {
+    top: calc(var(--arch-top) + var(--arch-h) / 2);
+    bottom: auto;
+    inset-inline: auto;
+    translate: 0 -50%;
+  }
+  .fr-name-a {
+    right: calc(50% + var(--arch-h) * 0.35 + 3.2vw);
+    text-align: right;
+  }
+  .fr-name-b {
+    left: calc(50% + var(--arch-h) * 0.35 + 3.2vw);
+    text-align: left;
+  }
+  .fr-title {
+    top: calc(var(--arch-top) + var(--arch-h) + 5svh);
+  }
+}
+
+/* Manifesto: a moodboard of their details drifts past the sentence at different depths. */
+.mf-collage {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 3.5rem;
+  padding-inline: var(--gutter);
+  height: clamp(9rem, 40vw, 13rem);
+  width: max-content;
+}
+.mf-item {
+  position: relative;
+  height: 100%;
+  flex: none;
+}
+@media (min-width: 900px) {
+  .mf-collage {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+  .mf-item {
+    position: absolute;
+    height: auto;
+  }
+  .mf-a { left: 4%; top: 6%; width: 13vw; }
+  .mf-b { right: 5%; top: 11%; width: 11.5vw; }
+  .mf-c { left: 15%; top: 41%; width: 9.5vw; }
+  .mf-d { right: 13%; top: 45%; width: 15vw; }
+  .mf-e { left: 4%; top: 71%; width: 17vw; }
+  .mf-f { right: 4%; top: 74%; width: 17vw; }
+}
+
+/* Invitation: the room closes back into an arch (the hero, reversed). */
+.inv-stage {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+}
+.inv-head {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 7svh;
+  z-index: 3;
+}
+.inv-caption {
+  position: absolute;
+  left: 10%;
+  top: 57%;
+  z-index: 3;
+}
+@media (min-width: 900px) {
+  .inv-section {
+    height: 100svh;
+    min-height: 620px;
+  }
+  .inv-head {
+    top: 15svh;
+    bottom: auto;
+  }
+  .inv-after {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 9svh;
+    z-index: 3;
+  }
+  .inv-caption {
+    left: 56%;
+    top: auto;
+    bottom: 2.5svh;
+  }
+}
+
+/* Cursor follower (pointer: fine only). */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: 104px;
+  height: 104px;
+  margin: -52px 0 0 -52px;
+  padding: 0 14px;
+  text-align: center;
+  line-height: 1.35;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--color-clay-light);
+  color: var(--color-ink);
+  pointer-events: none;
+  transform: scale(0);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
