@@ -13,7 +13,7 @@ import { PageMotion } from "@/components/motion/PageMotion";
 
 export default function Home() {
   return (
-    <>
+    <div data-page>
       <Preloader />
       <Header />
       <main id="main">
@@ -29,6 +29,6 @@ export default function Home() {
       </main>
       <Footer />
       <PageMotion />
-    </>
+    </div>
   );
 }

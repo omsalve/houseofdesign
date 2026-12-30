@@ -15,7 +15,7 @@ export function Preloader() {
     () => {
       const el = root.current;
       if (!el) return;
-      if (prefersReducedMotion()) {
+      if (prefersReducedMotion() || document.documentElement.dataset.intro === "done") {
         el.style.display = "none";
         finishIntro();
         return;

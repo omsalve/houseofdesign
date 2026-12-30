@@ -2,14 +2,15 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, splitMasked, HIDDEN } from "@/lib/gsap";
-import { media, notes, site } from "@/content/site";
+import Link from "next/link";
+import { media, notes } from "@/content/site";
 import { Media } from "../Media";
 import { ArrowUpRight } from "../Icons";
 
 /**
  * Their strongest content: tips from site. Rows draw in line by line; on a
  * mouse, a photograph follows the pointer and changes with the row.
- * Each row opens their Instagram.
+ * Each row opens the corresponding studio note.
  */
 export function Notes() {
   const root = useRef<HTMLElement>(null);
@@ -101,9 +102,9 @@ export function Notes() {
           <p data-reveal className="lead mt-8 max-w-[36ch] text-fg-2">
             On Instagram we share what we learn on site: the small decisions that make a room feel expensive.
           </p>
-          <a data-reveal href={site.instagram} target="_blank" rel="noreferrer" className="btn btn-accent mt-10">
-            Follow along <ArrowUpRight />
-          </a>
+          <Link data-reveal href="/journal" className="btn btn-accent mt-10">
+            All studio notes <ArrowUpRight />
+          </Link>
           <div data-clip data-parallax className="arch relative mt-16 aspect-[3/4] w-2/3 max-md:hidden">
             <Media image={media.pooja} sizes="20vw" bleed className="absolute inset-0" />
           </div>
@@ -113,10 +114,8 @@ export function Notes() {
           {notes.map((n) => (
             <li key={n.title} data-row className="relative">
               <span aria-hidden data-line className="absolute inset-x-0 bottom-0 h-px origin-left bg-line" />
-              <a
-                href={site.instagram}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                href={`/journal/${n.slug}`}
                 className="group flex items-center justify-between gap-6 py-[clamp(1.4rem,2.4vw,2.1rem)]"
               >
                 <span
@@ -126,7 +125,7 @@ export function Notes() {
                   {n.title}
                 </span>
                 <ArrowUpRight className="shrink-0 text-fg-3 transition-[transform,color] duration-700 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

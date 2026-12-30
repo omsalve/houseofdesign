@@ -1,15 +1,6 @@
 # Assets & Placeholders
 
-No logo, photos or testimonials supplied yet (PRODUCT.md). Instagram not yet analysed. Build everything against placeholders that hold the final layout, so swapping assets changes files, not code.
-
-## Placeholder strategy
-
-1. **`<Placeholder>` component** (default): a block at the exact aspect ratio, filled with a soft gradient from the palette, a 1px `rule` frame, and a tiny Lato label in the corner (`HERO · 16:9 · living room, warm daylight`). Zero network, zero licensing, reads as intentional.
-   - Tones, cycled per slot: `stone #efe8e1`, `clay-wash #f6eeea`, `paper-2 #f8f6f4`, and for dark slots `ink #24201e` → `#3a332f`.
-2. **Interim photography (optional, phase 1.5):** licensed stock (Unsplash/Pexels) or AI-generated stills matching the art direction below. Store under `public/placeholder/`, flagged `placeholder: true`. Never use the client's Instagram images without their OK.
-3. **Final:** client photography in `public/images/{projects|products|founders}/…` or a CDN; `next/image` everywhere.
-
-One flag (`NEXT_PUBLIC_SHOW_PLACEHOLDER_LABELS`) hides the corner labels for client previews.
+Studio photographs and authored preview content are mapped in `content/site.ts`. Replace the corresponding image or entry when approved assets arrive.
 
 ## Art direction (from their actual feed, 2026-12-17)
 
@@ -20,7 +11,12 @@ One flag (`NEXT_PUBLIC_SHOW_PLACEHOLDER_LABELS`) hides the corner labels for cli
 
 ## Interim assets in use
 
-The landing page uses images from **their current website** (houseofdesignstudios.com). For now they are **hotlinked** (`MEDIA_BASE` in `content/site.ts`); copy them into `public/images/hod/` and switch `MEDIA_BASE` to `/images/hod` before launch. These are the client's own photos; replace with high-res originals when supplied. Instagram media is not downloadable at usable quality from the grid, so ask the client for originals of the posts listed in [instagram-and-current-site.md](instagram-and-current-site.md).
+The 19 studio and project photographs are local WebP editions of the images already used from the studio’s website.
+
+The built-in image generator supplied the following concept imagery in `public/images/hod/`.
+
+- `material-study.webp` illustrates the worktable on the Studio page. Prompt: “Vertical editorial photograph for a Mumbai interior design studio’s material notebook. A loosely arranged working study on a warm ivory plaster table: one arched terracotta tile, a fluted walnut offcut, a folded square of raw linen, a small slab of pale veined stone and the corner of a pencil floor plan. Raking late afternoon window light, precise tactile detail, quiet shadows and breathing space. No text or logos.”
+- `flute-table.webp`, `clay-lamp.webp`, and `stone-bowl.webp` are three crops of one generated catalogue study. Prompt: “A horizontal 3:2 catalogue contact sheet of THREE separate editorial product photographs, side by side in a perfect three-column grid, no gutters, no words. Each vertical third contains exactly one object fully within that third, complete with breathing room and a soft shadow, on its own seamless warm ivory studio backdrop. Left third: a small turned dark walnut side table, thick round top and single solid fluted drum pedestal, visible joined timber grain. Center third: a slender handmade ochre terracotta table lamp with a cream linen cylindrical lampshade. Right third: one shallow, wide pale travertine catchall bowl on a low foot, natural veining and finely carved lip. Shoot all three from a slight downward angle in soft side light with natural grounding shadows. A restrained, tactile interior studio object collection. Each image independently composed in its own narrow vertical frame. Absolute photorealism. No other furniture, no text, no logos.”
 
 ## Slot inventory
 

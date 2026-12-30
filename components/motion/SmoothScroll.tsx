@@ -29,7 +29,7 @@ export function SmoothScroll() {
     gsap.ticker.lagSmoothing(0);
 
     // Hold scrolling while the preloader plays.
-    if (document.documentElement.dataset.intro !== "done") lenis.stop();
+    if (document.querySelector(".preloader") && document.documentElement.dataset.intro !== "done") lenis.stop();
     const release = () => lenis.start();
     window.addEventListener("hod:intro", release, { once: true });
 

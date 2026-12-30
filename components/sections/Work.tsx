@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { gsap, useGSAP, splitMasked, HIDDEN } from "@/lib/gsap";
 import { projects, site } from "@/content/site";
 import { Media } from "../Media";
@@ -109,17 +110,17 @@ export function Work() {
   );
 
   return (
-    <section ref={root} id="work" aria-labelledby="work-title" data-tone="ink" className="relative overflow-hidden min-[900px]:h-svh">
-      <div data-track className="flex h-full flex-col gap-24 py-[var(--section)] will-change-transform min-[900px]:w-max min-[900px]:flex-row min-[900px]:items-center min-[900px]:gap-[8vw] min-[900px]:py-0 min-[900px]:pr-[8vw]">
+    <section ref={root} id="work" aria-labelledby="work-title" data-tone="ink" className="relative overflow-hidden motion-safe:min-[900px]:h-svh">
+      <div data-track className="flex h-full flex-col gap-24 py-[var(--section)] will-change-transform motion-safe:min-[900px]:w-max motion-safe:min-[900px]:flex-row motion-safe:min-[900px]:items-center motion-safe:min-[900px]:gap-[8vw] motion-safe:min-[900px]:py-0 motion-safe:min-[900px]:pr-[8vw]">
         {/* Intro panel */}
-        <div className="wrap shrink-0 min-[900px]:w-[38vw] min-[900px]:max-w-none min-[900px]:pr-0">
+        <div className="wrap shrink-0 motion-safe:min-[900px]:w-[38vw] motion-safe:min-[900px]:max-w-none motion-safe:min-[900px]:pr-0">
           <h2 id="work-title" data-work-title className="display-l">
             Rooms we&rsquo;ve made, one door at a time.
           </h2>
           <p className="lead mt-8 max-w-[38ch] text-fg-2">
             {site.stats.projects}+ homes and workplaces so far. Here are four we keep coming back to.
           </p>
-          <p className="label mt-12 flex items-center gap-4 text-accent max-[899px]:hidden">
+          <p className="label mt-12 flex items-center gap-4 text-accent max-[899px]:hidden motion-reduce:hidden">
             Keep scrolling <span className="block h-px w-14 bg-current" />
           </p>
         </div>
@@ -128,27 +129,29 @@ export function Work() {
           <article
             key={p.slug}
             aria-labelledby={`p-${p.slug}`}
-            className="wrap grid shrink-0 gap-6 min-[900px]:w-auto min-[900px]:max-w-none min-[900px]:grid-cols-[auto_auto] min-[900px]:items-end min-[900px]:gap-x-10 min-[900px]:px-0"
+            className="wrap grid shrink-0 gap-6 motion-safe:min-[900px]:w-auto motion-safe:min-[900px]:max-w-none motion-safe:min-[900px]:grid-cols-[auto_auto] motion-safe:min-[900px]:items-end motion-safe:min-[900px]:gap-x-10 motion-safe:min-[900px]:px-0"
           >
-            <div
+            <Link
+              href={`/work/${p.slug}`}
+              aria-label={`View ${p.name}`}
               data-slide-img
               data-cursor={p.name}
-              className={`relative aspect-[4/3] w-full overflow-hidden min-[900px]:aspect-[5/4] ${i % 2 ? "min-[900px]:w-[calc(64svh*1.25)]" : "min-[900px]:w-[calc(74svh*1.25)]"}`}
+              className={`relative aspect-[4/3] w-full overflow-hidden motion-safe:min-[900px]:aspect-[5/4] ${i % 2 ? "motion-safe:min-[900px]:w-[calc(64svh*1.25)]" : "motion-safe:min-[900px]:w-[calc(74svh*1.25)]"}`}
             >
               <Media image={p.lead} sizes="(min-width: 900px) 60vw, 100vw" className="absolute inset-0" />
-            </div>
+            </Link>
 
-            <div className="flex flex-col gap-6 min-[900px]:w-[22vw] min-[900px]:max-w-[360px]">
-              <div className="grid grid-cols-2 gap-3 min-[900px]:grid-cols-1">
+            <div className="flex flex-col gap-6 motion-safe:min-[900px]:w-[22vw] motion-safe:min-[900px]:max-w-[360px]">
+              <div className="grid grid-cols-2 gap-3 motion-safe:min-[900px]:grid-cols-1">
                 {p.details.slice(0, 2).map((d, k) => (
-                  <div key={k} data-slide-detail className={`relative overflow-hidden ${k === 0 ? "aspect-[4/5]" : "aspect-[4/3]"} ${k === 1 ? "min-[900px]:hidden" : ""}`}>
+                  <div key={k} data-slide-detail className={`relative overflow-hidden ${k === 0 ? "aspect-[4/5]" : "aspect-[4/3]"} ${k === 1 ? "motion-safe:min-[900px]:hidden" : ""}`}>
                     <Media image={d} sizes="(min-width: 900px) 22vw, 50vw" className="absolute inset-0" />
                   </div>
                 ))}
               </div>
               <div>
                 <h3 id={`p-${p.slug}`} data-slide-name className="heading-2">
-                  {p.name}
+                  <Link href={`/work/${p.slug}`}>{p.name}</Link>
                 </h3>
                 <p className="mt-4 text-[0.98rem] leading-relaxed text-fg-2">{p.line}</p>
                 <p className="label mt-5 text-accent">{p.kind}</p>
@@ -158,15 +161,15 @@ export function Work() {
         ))}
 
         {/* Close of the strip */}
-        <div className="wrap shrink-0 min-[900px]:w-[30vw] min-[900px]:max-w-none min-[900px]:px-0">
-          <p className="heading-2 max-w-[14ch]">More rooms, every week, on Instagram.</p>
-          <a href={site.instagram} target="_blank" rel="noreferrer" className="btn btn-line mt-10">
-            @houseofdesignstudio <ArrowUpRight />
-          </a>
+        <div className="wrap shrink-0 motion-safe:min-[900px]:w-[30vw] motion-safe:min-[900px]:max-w-none motion-safe:min-[900px]:px-0">
+          <p className="heading-2 max-w-[14ch]">Step inside the projects.</p>
+          <Link href="/work" className="btn btn-line mt-10">
+            Explore all work <ArrowUpRight />
+          </Link>
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-8 max-[899px]:hidden">
+      <div className="absolute inset-x-0 bottom-8 max-[899px]:hidden motion-reduce:hidden">
         <div className="wrap">
           <div className="h-px bg-line">
             <div data-progress className="h-px origin-left scale-x-0 bg-accent" />

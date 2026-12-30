@@ -1,5 +1,15 @@
 # Site Plan
 
+## Implemented editorial structure
+
+- Studio pairs the founders’ portrait with a material study and their process. Atelier Noua gives its founders a dedicated page and explains their roles there. [Atelier Noua studio](https://ateliernoua.com/about/)
+- Work filters residences and commercial spaces. Each case study connects a room view to its palette, two details and the next project. Studio Lotus groups interiors by use, while Atelier Noua combines project facts with a photographic walkthrough. [Studio Lotus](https://www.studiolotus.in/) · [Atelier Noua project](https://ateliernoua.com/portfolio/one-nation/)
+- Notes gives each of the six homepage topics a readable article and a link back to a related room. Studio McGee similarly places editorial reading alongside its project portfolio. [Studio McGee](https://www.studio-mcgee.com/)
+- Contact prepares a brief for the visitor to review and send through the studio’s WhatsApp or email. The optional Collection uses three illustrative object studies. Set `NEXT_PUBLIC_SHOW_COLLECTION=true` at build time to preview it.
+- The interior pages reuse the homepage’s serif headings, clay accent, photographic wipes and scroll-driven palette. The reading and enquiry pages use normal document flow. The pinning and horizontal walkthrough belong to the home sequence.
+
+## Original planning brief
+
 Story spine: **the friendship → the promise (affordable luxury) → the proof (work, products, clients) → an invitation.**
 All copy below is **placeholder** (ASSUMED) unless marked. Replace from questionnaire answers (question ids in brackets).
 

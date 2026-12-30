@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger, splitMasked, HIDDEN, prefersReducedMotion, type SplitText } from "@/lib/gsap";
 
 /**
@@ -17,9 +18,13 @@ import { gsap, useGSAP, ScrollTrigger, splitMasked, HIDDEN, prefersReducedMotion
  * Content is visible without JS; GSAP sets the hidden start states.
  */
 export function PageMotion() {
+  const marker = useRef<HTMLSpanElement>(null);
   useGSAP(() => {
     const html = document.documentElement;
-    const toned = gsap.utils.toArray<HTMLElement>("body [data-tone]");
+    const page = marker.current?.closest<HTMLElement>("[data-page]");
+    if (!page) return;
+    const q = (s: string) => Array.from(page.querySelectorAll<HTMLElement>(s));
+    const toned = q("[data-tone]");
     const setTone = (t?: string) => {
       if (t && html.dataset.tone !== t) html.dataset.tone = t;
     };
@@ -42,8 +47,6 @@ export function PageMotion() {
     };
 
     if (!prefersReducedMotion()) {
-      const q = <T extends Element = HTMLElement>(s: string) => gsap.utils.toArray<T>(s);
-
       q("[data-split]").forEach((el) => {
         splitMasked(el, "lines", {
           autoSplit: true,
@@ -57,8 +60,9 @@ export function PageMotion() {
         });
       });
 
-      gsap.set("[data-reveal]", { opacity: 0, y: 28, filter: "blur(8px)" });
-      ScrollTrigger.batch("[data-reveal]", {
+      const reveals = q("[data-reveal]");
+      if (reveals.length) gsap.set(reveals, { opacity: 0, y: 28, filter: "blur(8px)" });
+      ScrollTrigger.batch(reveals, {
         start: "top 90%",
         once: true,
         onEnter: (batch) => gsap.to(batch, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.2, stagger: 0.1, overwrite: true }),
@@ -87,11 +91,17 @@ export function PageMotion() {
     syncTone();
     ScrollTrigger.addEventListener("refresh", syncTone);
 
+    // Filtering the archive, opening a process step or preparing a brief moves the footer.
+    const main = page.querySelector("main");
+    const resize = new ResizeObserver(() => ScrollTrigger.refresh());
+    if (main && page.classList.contains("editorial")) resize.observe(main);
+
     return () => {
+      resize.disconnect();
       ScrollTrigger.removeEventListener("refresh", syncTone);
       delete html.dataset.tone;
     };
   });
 
-  return null;
+  return <span hidden ref={marker} />;
 }

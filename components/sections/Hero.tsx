@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
+
 import { useRef } from "react";
-import { gsap, useGSAP, splitMasked, HIDDEN, onIntro } from "@/lib/gsap";
+import { gsap, useGSAP, splitMasked, HIDDEN, onIntro, prefersReducedMotion } from "@/lib/gsap";
 import { media, site } from "@/content/site";
 import { Media } from "../Media";
 import { ArrowRight } from "../Icons";
@@ -17,6 +19,7 @@ export function Hero() {
   useGSAP(
     () => {
       const el = root.current!;
+      if (prefersReducedMotion()) return;
       const win = el.querySelector<HTMLElement>("[data-window]")!;
       const img = win.querySelector<HTMLElement>("[data-img]")!;
       const frame = win.querySelector<HTMLElement>(".media")!;
@@ -48,14 +51,9 @@ export function Hero() {
           // matchMedia only calls back when a condition matches, so "all" keeps phones in.
           all: "all",
           desktop: "(min-width: 768px)",
-          reduce: "(prefers-reduced-motion: reduce)",
         },
         (ctx) => {
-          const { desktop, reduce } = ctx.conditions!;
-          if (reduce) {
-            gsap.set(second.words, { yPercent: 0 });
-            return;
-          }
+          const { desktop } = ctx.conditions!;
           const start = desktop ? { top: 16, side: 34, r: 16 } : { top: 36, side: 12, r: 38 };
           const s = { ...start };
           const paint = () => {
@@ -109,7 +107,7 @@ export function Hero() {
       {/* After the arch opens */}
       <div className="absolute inset-x-0 bottom-[16%] z-10 md:bottom-[18%]">
         <div className="wrap">
-          <p data-hero-after className="display-l max-w-[12ch]">
+          <p data-hero-after className="display-l max-w-[12ch] motion-reduce:hidden">
             Two best friends. One house of design.
           </p>
         </div>
@@ -122,9 +120,9 @@ export function Hero() {
             An interior design studio by {site.founders.map((f) => f.name).join(" & ")}. Homes and workplaces across {site.cities.join(", ")}.
           </p>
           <div data-hero-meta className="flex items-center gap-5 max-md:w-full max-md:justify-between">
-            <a href="#contact" className="btn btn-solid whitespace-nowrap max-sm:px-5">
+            <Link href="/contact" className="btn btn-solid whitespace-nowrap max-sm:px-5">
               Start your project <ArrowRight />
-            </a>
+            </Link>
             <a href="#work" className="label link-draw text-paper/85">
               See the work
             </a>

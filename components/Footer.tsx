@@ -1,16 +1,15 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { gsap, useGSAP, splitMasked, HIDDEN } from "@/lib/gsap";
-import { site } from "@/content/site";
+import { navigation, site } from "@/content/site";
 import { Monogram } from "./Monogram";
 
 const links = [
-  { href: "#studio", label: "Studio" },
-  { href: "#work", label: "Work" },
-  { href: "#process", label: "Process" },
-  { href: "#notes", label: "Notes" },
-  { href: "#contact", label: "Contact" },
+  ...navigation,
+  { href: "/studio#process", label: "Process" },
+  { href: "/contact", label: "Contact" },
 ];
 
 /** The footer rises out from under the page; the name sets itself letter by letter along the bottom. */
@@ -55,9 +54,9 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               {links.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="link-draw">
+                  <Link href={l.href} className="link-draw">
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

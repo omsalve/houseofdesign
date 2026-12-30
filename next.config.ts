@@ -6,10 +6,6 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
-  images: {
-    // Interim: the studio's own photos, served from their current site until copied into public/images/hod.
-    remotePatterns: [new URL("https://www.houseofdesignstudios.com/images/**")],
-  },
   partialPrefetching: true,
   turbopack: {
     rules: {

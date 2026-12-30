@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { gsap, useGSAP, splitMasked, HIDDEN } from "@/lib/gsap";
 import { media, site } from "@/content/site";
 import { Media } from "../Media";
@@ -109,6 +110,7 @@ export function Friends() {
           We started House of Design together, and {site.stats.years} years on we still work on every project as a pair, from the first
           conversation to the last cushion. You get both of us, the whole way through.
         </p>
+        <div className="mt-6 text-center"><Link href="/studio" className="label link-draw text-accent">Meet the studio ↗</Link></div>
       </div>
     </section>
   );

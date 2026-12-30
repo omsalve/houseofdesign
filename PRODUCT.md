@@ -22,8 +22,8 @@ The studio's new website, replacing a dated static site (houseofdesignstudios.co
 
 ## Operating Context
 
-- Phase 1 is the landing page. Project pages, Notes (journal) and a product Collection come later (see `docs/site-plan.md`).
-- Photography is hotlinked from the old site until the files are copied into `public/images/hod/` (`MEDIA_BASE` in `content/site.ts`).
+- The homepage leads into Studio, Work, Notes and Contact. A build with `NEXT_PUBLIC_SHOW_COLLECTION=true` also includes the concept collection and its object pages.
+- Studio and project photography is served locally from `public/images/hod/`. The material study and three concept objects are generated placeholders.
 - Facts come from the client's Instagram, the old site and the discovery questionnaire. Their answers may change the copy.
 
 ## Brand Commitments

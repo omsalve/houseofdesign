@@ -1,5 +1,59 @@
 @import "tailwindcss";
 
+@layer components {
+  .editorial-heading { padding-block: clamp(3rem, 6vw, 6rem) clamp(2rem, 4vw, 4rem); }
+  .studio-opening, .contact-layout, .editorial-spread, .journal-reading {
+    display: grid;
+    gap: clamp(2.5rem, 7vw, 7rem);
+    padding-block: clamp(3rem, 6vw, 6rem);
+  }
+  .studio-opening { align-items: center; }
+  .studio-opening figure { width: min(100%, 29rem); justify-self: center; }
+  .contact-layout { align-items: start; }
+  .journal-reading { align-items: center; padding-block: 1rem; }
+  .journal-feature { display: grid; background: var(--color-ink); color: var(--color-paper); }
+  .journal-grid, .project-grid { display: grid; gap: 3rem 3vw; }
+  .project-cover { aspect-ratio: 4 / 3; }
+  .editorial-zoom { transition: transform 1s var(--ease-out-expo); }
+  .archive-filter {
+    min-height: 44px; font-size: .93rem; cursor: pointer;
+    color: var(--tone-fg-2); border-bottom: 1px solid transparent;
+  }
+  .archive-filter[aria-pressed="true"] { border-color: var(--tone-accent); color: var(--tone-accent); }
+  .stage { border-top: 1px solid var(--tone-line); }
+  .stage:last-child { border-bottom: 1px solid var(--tone-line); }
+  .stage summary { list-style: none; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding-block: 1.3rem; font: 400 clamp(1.4rem, 2.2vw, 2rem)/1.2 var(--font-serif); cursor: pointer; }
+  .stage summary::-webkit-details-marker, .mobile-nav summary::-webkit-details-marker { display: none; }
+  .stage-toggle::before { content: "+"; }
+  .stage[open] .stage-toggle::before { content: "−"; }
+  .stage p { padding: 0 1.5rem 1.5rem 2.2rem; max-width: 47ch; line-height: 1.65; color: var(--tone-fg-2); }
+  .brief-form { display: grid; gap: 1.75rem 1.5rem; }
+  .brief-form label { display: grid; align-content: start; gap: .5rem; font-size: .9rem; color: var(--tone-fg-2); }
+  .brief-form :is(input, select, textarea) {
+    width: 100%; min-width: 0; border-radius: 0; padding: .6rem 0; font-size: 1rem; color: var(--tone-fg);
+    background: transparent; border-bottom: 1px solid color-mix(in srgb, var(--tone-fg) 35%, transparent);
+  }
+  .brief-form select option { background: var(--tone-bg); color: var(--tone-fg); }
+  .brief-form textarea { resize: vertical; }
+  .brief-form :is(input, textarea)::placeholder { color: var(--tone-fg-3); }
+  @media (min-width: 640px) {
+    .brief-form, .journal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 768px) {
+    .studio-opening { grid-template-columns: 1.1fr 1fr; }
+    .contact-layout { grid-template-columns: .95fr 1.05fr; gap: clamp(3rem, 10vw, 11rem); }
+    .editorial-spread { grid-template-columns: minmax(12rem, .7fr) 1.5fr; }
+    .journal-reading { grid-template-columns: .95fr 1.05fr; }
+    .journal-feature { grid-template-columns: 1.45fr 1fr; }
+    .project-grid { grid-template-columns: 1.2fr 1fr; align-items: end; row-gap: 5rem; }
+    .project-grid > :nth-child(even) .project-cover { aspect-ratio: 1 / 1; }
+  }
+  @media (min-width: 900px) { .journal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .group:hover .editorial-zoom { transform: scale(1.04); }
+  }
+}
+
 /*
  * House of Design: warm ink, white paper, one clay accent.
  * Tokens from the discovery questionnaire (../hodquestionnaire), extended for the site:

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, splitMasked, HIDDEN } from "@/lib/gsap";
-import { process } from "@/content/site";
+import { projectStages } from "@/content/site";
 import { Media } from "../Media";
 
 /**
@@ -52,7 +52,7 @@ export function Process() {
         </h2>
 
         <ol className="mt-[clamp(3rem,6vw,5rem)]">
-          {process.map((step, i) => (
+          {projectStages.map((step, i) => (
             <li
               key={step.title}
               data-step
